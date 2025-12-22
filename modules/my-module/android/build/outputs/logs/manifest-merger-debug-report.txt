@@ -1,0 +1,18 @@
+-- Merging decision tree log ---
+manifest
+ADDED from C:\Project\NutriSnap\my-app\modules\my-module\android\src\main\AndroidManifest.xml:2:1-9:12
+INJECTED from C:\Project\NutriSnap\my-app\modules\my-module\android\src\main\AndroidManifest.xml:2:1-9:12
+	package
+		INJECTED from C:\Project\NutriSnap\my-app\modules\my-module\android\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from C:\Project\NutriSnap\my-app\modules\my-module\android\src\main\AndroidManifest.xml:2:11-69
+application
+ADDED from C:\Project\NutriSnap\my-app\modules\my-module\android\src\main\AndroidManifest.xml:4:5-7:19
+uses-sdk
+INJECTED from C:\Project\NutriSnap\my-app\modules\my-module\android\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Project\NutriSnap\my-app\modules\my-module\android\src\main\AndroidManifest.xml
+INJECTED from C:\Project\NutriSnap\my-app\modules\my-module\android\src\main\AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from C:\Project\NutriSnap\my-app\modules\my-module\android\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from C:\Project\NutriSnap\my-app\modules\my-module\android\src\main\AndroidManifest.xml

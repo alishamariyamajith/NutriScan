@@ -1,0 +1,14 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="expo.modules.mymodule" >
+4
+5    <uses-sdk android:minSdkVersion="24" />
+6
+7    <application>
+7-->C:\Project\NutriSnap\my-app\modules\my-module\android\src\main\AndroidManifest.xml:4:5-7:19
+8
+9        <!-- No android:name here for a library module -->
+10        <!-- Any specific components (e.g., services, receivers) for your module would go here -->
+11    </application>
+12
+13</manifest>

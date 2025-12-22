@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- No android:name here for a library module -->
+        <!-- Any specific components (e.g., services, receivers) for your module would go here -->
+    </application>
+
+</manifest>

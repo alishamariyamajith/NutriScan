@@ -1,0 +1,63 @@
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+group = 'expo.modules.mymodule'
+version = '0.7.6'
+
+def expoModulesCorePlugin = new File(project(":expo-modules-core").projectDir.absolutePath, "ExpoModulesCorePlugin.gradle")
+apply from: expoModulesCorePlugin
+applyKotlinExpoModulesCorePlugin()
+useCoreDependencies()
+useExpoPublishing()
+
+def useManagedAndroidSdkVersions = false
+if (useManagedAndroidSdkVersions) {
+  useDefaultAndroidSdkVersions()
+} else {
+  buildscript {
+    ext.safeExtGet = { prop, fallback ->
+      rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+    }
+  }
+  project.android {
+    compileSdkVersion safeExtGet("compileSdkVersion", 36)
+    defaultConfig {
+      minSdkVersion safeExtGet("minSdkVersion", 24)
+      targetSdkVersion safeExtGet("targetSdkVersion", 36)
+    }
+  }
+}
+
+android {
+  namespace "expo.modules.mymodule"
+  defaultConfig {
+    versionCode 1
+    versionName "0.7.6"
+  }
+  lintOptions {
+    abortOnError false
+  }
+}
+//   // Force resolution to prevent transitive version conflicts (common in Expo)
+//   configurations.all {
+//     resolutionStrategy {
+//       force 'com.google.android.gms:play-services-code-scanner:16.1.0'
+//       force 'com.google.android.gms:play-services-base:18.9.0'
+//       force 'com.google.android.gms:play-services-tasks:18.4.0'
+//     }
+//   }
+// }
+
+dependencies {
+  // Align with your project's Kotlin version (2.1.20) to avoid compiler mismatches
+  implementation("org.jetbrains.kotlin:kotlin-stdlib:2.1.20") // Matches your Expo compiler; update to 2.2.20 if upgrading Kotlin globally
+
+  // Core dependency for GmsBarcodeScanner, GmsBarcodeScannerOptions, GmsBarcodeScanning
+  implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
+
+  // For ModuleInstallClient (dynamic installs)
+  implementation("com.google.android.gms:play-services-base:18.9.0")
+
+  // For Task APIs (addOnSuccessListener, etc.)
+  implementation("com.google.android.gms:play-services-tasks:18.4.0")
+}
